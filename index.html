@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aditya Raj Singh — Software Engineer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/framer-motion@10.18.0/dist/framer-motion.js"></script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  /* ─── Theme tokens ─────────────────────────────────────── */
+  :root {
+    --bg:        #0C0C0C;
+    --bg-elev:   #14171C;
+    --bg-card:   #0C0C0C;
+    --text:      #D7E2EA;
+    --text-mute: rgba(215,226,234,0.6);
+    --text-dim:  rgba(215,226,234,0.4);
+    --border:    rgba(215,226,234,0.10);
+    --border-strong: rgba(215,226,234,0.25);
+    --inverse-bg:   #FFFFFF;
+    --inverse-text: #0C0C0C;
+    --inverse-border: rgba(12,12,12,0.15);
+    --grad-start: #646973;
+    --grad-end:   #BBCCD7;
+    --accent:    #B600A8;
+  }
+  :root.light {
+    --bg:        #F4F4F1;
+    --bg-elev:   #ECECE7;
+    --bg-card:   #FFFFFF;
+    --text:      #0C0C0C;
+    --text-mute: rgba(12,12,12,0.65);
+    --text-dim:  rgba(12,12,12,0.40);
+    --border:    rgba(12,12,12,0.12);
+    --border-strong: rgba(12,12,12,0.30);
+    --inverse-bg:   #0C0C0C;
+    --inverse-text: #FFFFFF;
+    --inverse-border: rgba(255,255,255,0.15);
+    --grad-start: #3a3f48;
+    --grad-end:   #0C0C0C;
+    --accent:    #B600A8;
+  }
+
+  body { font-family: 'Kanit', sans-serif; }
+
+  .hero-heading {
+    background: linear-gradient(180deg, var(--grad-start) 0%, var(--grad-end) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+  .contact-btn {
+    background: linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%);
+    box-shadow:
+      0px 4px 24px rgba(181, 1, 167, 0.35),
+      4px 4px 12px #7721B1 inset;
+    outline: 2px solid #ffffff;
+    outline-offset: -3px;
+  }
+  .contact-btn:hover { filter: brightness(1.1); }
+
+  /* Hide scrollbar for sticky profile sidebar */
+  .hide-scrollbar { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .hide-scrollbar::-webkit-scrollbar { width: 4px; }
+  .hide-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .hide-scrollbar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  /* Mobile drawer slide-in */
+  @keyframes slideInLeft {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(0); }
+  }
+
+  /* Right-side sections: transparent background so the flow-field canvas shows through */
+  .offset-main > section { background: transparent !important; }
+  .offset-main { background: transparent !important; }
+
+  /* Page body keeps the dark bg so the left sidebar gutter never flashes white */
+  html, body { background: var(--bg); }
+
+  /* When right column is offset by the sidebar, scale text + padding down */
+  @media (min-width: 768px) {
+    .offset-main section {
+      padding-left: clamp(16px, 1.5vw, 28px) !important;
+      padding-right: clamp(16px, 1.5vw, 28px) !important;
+      padding-top: clamp(36px, 4vw, 64px) !important;
+      padding-bottom: clamp(36px, 4vw, 64px) !important;
+    }
+    .offset-main h2.hero-heading {
+      font-size: clamp(1.75rem, 5vw, 4.5rem) !important;
+    }
+    .offset-main .font-black.hero-heading {
+      font-size: clamp(2rem, 6vw, 5rem) !important;
+    }
+    .offset-main h3 { font-size: clamp(0.95rem, 1.3vw, 1.2rem) !important; }
+  }
+
+  /* Striped placeholder */
+  .striped-placeholder {
+    background-color: var(--bg-elev);
+    background-image:
+      repeating-linear-gradient(135deg, color-mix(in oklab, var(--text) 5%, transparent) 0 12px, transparent 12px 24px);
+    border: 1px solid var(--border);
+  }
+
+  /* Skill chip */
+  .skill-chip {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: all 0.25s ease;
+  }
+  .skill-chip:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  /* Stat card */
+  .stat-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .stat-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+
+  /* Marquee ribbon variants stay dark in both modes (decorative) */
+  .tile-a { background: radial-gradient(circle at 30% 30%, #2a1b4a 0%, #0c0c0c 70%); }
+  .tile-b { background: radial-gradient(circle at 70% 40%, #4a1b2a 0%, #0c0c0c 70%); }
+  .tile-c { background: radial-gradient(circle at 50% 70%, #1b3a4a 0%, #0c0c0c 70%); }
+  .tile-d { background: radial-gradient(circle at 20% 80%, #3a4a1b 0%, #0c0c0c 70%); }
+  .tile-e { background: radial-gradient(circle at 80% 20%, #4a3a1b 0%, #0c0c0c 70%); }
+  .tile-f { background: radial-gradient(circle at 50% 50%, #2a2a3a 0%, #0c0c0c 70%); }
+
+  .grain::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* Auto-scrolling ribbon */
+  @keyframes ribbonScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .ribbon-track {
+    animation: ribbonScroll 60s linear infinite;
+    width: max-content;
+  }
+  .ribbon-track:hover { animation-play-state: paused; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     components.jsx — Theme, shared UI primitives, Nav
+═══════════════════════════════════════════════════════ -->
+<script type="text/babel" data-presets="env,react">
+/* global React, Motion */
+const { useState, useEffect, useRef, useCallback, useMemo, createContext, useContext } = React;
+const { motion, useScroll, useTransform } = Motion;
+
+/* ── Theme context ── */
+const ThemeContext = createContext({ theme: "dark", toggle: () => {} });
+
+const ThemeProvider = ({ children }) => {
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === "undefined") return "dark";
+    return localStorage.getItem("theme") || "dark";
+  });
+  useEffect(() => {
+    document.documentElement.classList.toggle("light", theme === "light");
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+  const toggle = useCallback(() => setTheme(t => t === "dark" ? "light" : "dark"), []);
+  return (
+    <ThemeContext.Provider value={{ theme, toggle }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+};
+
+const useTheme = () => useContext(ThemeContext);
+
+const SunIcon = ({ className = "" }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+       strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+  </svg>
+);
+
+const MoonIcon = ({ className = "" }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+       strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  </svg>
+);
+
+const ThemeSwitch = ({ className = "" }) => {
+  const { theme, toggle } = useTheme();
+  return (
+    <button
+      onClick={toggle}
+      aria-label="Toggle theme"
+      className={`relative flex h-10 w-10 items-center justify-center rounded-full border overflow-hidden transition-all duration-300 hover:scale-110 ${className}`}
+      style={{ borderColor: "var(--border-strong)", color: "var(--text)", background: "var(--bg-elev)" }}
+    >
+      <SunIcon className={`absolute h-5 w-5 transition-all duration-300 ${theme === "light" ? "scale-100 translate-y-0 opacity-100" : "scale-50 -translate-y-5 opacity-0"}`} />
+      <MoonIcon className={`absolute h-5 w-5 transition-all duration-300 ${theme === "dark" ? "scale-100 translate-y-0 opacity-100" : "scale-50 translate-y-5 opacity-0"}`} />
+    </button>
+  );
+};
+
+/* ── FadeIn ── */
+const FadeIn = ({ children, delay = 0, duration = 0.7, x = 0, y = 30, className = "", style = {}, ...rest }) => (
+  <motion.div
+    initial={{ opacity: 0, x, y }}
+    whileInView={{ opacity: 1, x: 0, y: 0 }}
+    viewport={{ once: true, amount: 0.05 }}
+    transition={{ delay, duration, ease: "easeOut" }}
+    className={className}
+    style={style}
+    {...rest}
+  >
+    {children}
+  </motion.div>
+);
+
+/* ── Magnet ── */
+const Magnet = ({ children, padding = 150, strength = 3, className = "", style = {} }) => {
+  const ref = useRef(null);
+  const [transform, setTransform] = useState("translate3d(0,0,0)");
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    const onMove = (e) => {
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const inside = Math.abs(dx) < rect.width / 2 + padding && Math.abs(dy) < rect.height / 2 + padding;
+      if (inside) {
+        setActive(true);
+        setTransform(`translate3d(${dx / strength}px, ${dy / strength}px, 0)`);
+      } else {
+        setActive(false);
+        setTransform("translate3d(0,0,0)");
+      }
+    };
+    window.addEventListener("mousemove", onMove);
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [padding, strength]);
+  return (
+    <div ref={ref} className={className} style={{ ...style, transform, transition: active ? "transform 0.3s ease-out" : "transform 0.6s ease-in-out", willChange: "transform" }}>
+      {children}
+    </div>
+  );
+};
+
+/* ── Buttons ── */
+const ContactButton = ({ label = "Contact Me", href = "#contact" }) => (
+  <a href={href} className="contact-btn inline-flex items-center justify-center rounded-full text-white font-medium uppercase tracking-widest transition px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base">
+    {label}
+  </a>
+);
+
+const LiveProjectButton = ({ label = "Live Project", href = "#" }) => (
+  <a href={href} target="_blank" rel="noreferrer"
+     className="inline-flex items-center justify-center rounded-full font-medium uppercase tracking-widest transition px-6 py-2.5 sm:px-8 sm:py-3 text-xs sm:text-sm"
+     style={{ border: "2px solid var(--text)", color: "var(--text)", background: "transparent" }}>
+    {label}
+  </a>
+);
+
+/* ── AnimatedText ── */
+const AnimatedText = ({ text, className = "", style = {} }) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.8", "end 0.2"] });
+  const chars = useMemo(() => text.split(""), [text]);
+  return (
+    <p ref={ref} className={className} style={{ ...style, position: "relative" }}>
+      {chars.map((c, i) => {
+        const start = i / chars.length;
+        const end = start + 1 / chars.length;
+        const opacity = useTransform(scrollYProgress, [start, end], [0.2, 1]);
+        return <motion.span key={i} style={{ opacity }}>{c}</motion.span>;
+      })}
+    </p>
+  );
+};
+
+/* ── Placeholder ── */
+const Placeholder = ({ label, className = "", style = {}, rounded = "rounded-2xl" }) => (
+  <div className={`striped-placeholder ${rounded} relative overflow-hidden flex items-center justify-center ${className}`} style={style}>
+    <span className="mono text-[10px] sm:text-xs uppercase tracking-widest" style={{ color: "var(--text-dim)" }}>{label}</span>
+  </div>
+);
+
+const PortraitPlaceholder = ({ className = "", style = {} }) => (
+  <div className={`relative overflow-hidden rounded-[40px] ${className}`}
+       style={{ background: "radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--text) 12%, var(--bg-elev)) 0%, var(--bg-elev) 55%, var(--bg) 100%)", border: "1px solid var(--border)", aspectRatio: "3 / 4", ...style }}>
+    <div className="absolute top-4 left-4 mono text-[10px] uppercase tracking-widest" style={{ color: "var(--text-dim)" }}>PORTRAIT_SLOT</div>
+    <div className="absolute bottom-4 right-4 mono text-[10px] uppercase tracking-widest" style={{ color: "var(--text-dim)" }}>DROP_IMG_HERE</div>
+  </div>
+);
+
+const TILE_VARIANTS = ["tile-a", "tile-b", "tile-c", "tile-d", "tile-e", "tile-f"];
+
+/* ── TopNav ── */
+const NAV_LINKS = [
+  { label: "Projects",   href: "#top" },
+  { label: "Education",  href: "#education" },
+  { label: "Skills",     href: "#stack" },
+  { label: "Experience", href: "#experience" },
+  { label: "Articles",   href: "#articles" },
+];
+
+const ScrollProgress = () => {
+  const [percent, setPercent] = useState(0);
+  useEffect(() => {
+    const update = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const p = docH > 0 ? Math.min(100, Math.max(0, (scrollTop / docH) * 100)) : 0;
+      setPercent(Math.round(p));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+  }, []);
+  const r = 14, c = 2 * Math.PI * r, dash = c * (percent / 100);
+  return (
+    <div className="relative flex items-center justify-center flex-shrink-0" style={{ width: 36, height: 36 }}>
+      <svg width="36" height="36" viewBox="0 0 36 36" style={{ transform: "rotate(-90deg)" }}>
+        <circle cx="18" cy="18" r={r} fill="none" stroke="var(--border)" strokeWidth="2" />
+        <circle cx="18" cy="18" r={r} fill="none" stroke="var(--text)" strokeWidth="2" strokeLinecap="round"
+                strokeDasharray={`${dash} ${c}`} style={{ transition: "stroke-dasharray 0.15s linear" }} />
+      </svg>
+      <span className="absolute mono font-medium" style={{ color: "var(--text)", fontSize: "0.55rem", letterSpacing: "0.02em" }}>{percent}%</span>
+    </div>
+  );
+};
+
+const TopNav = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  useEffect(() => {
+    if (!menuOpen) return;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
+
+  return (
+    <>
+    <nav className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+         style={{
+           background: scrolled ? "color-mix(in oklab, var(--bg) 78%, transparent)" : "transparent",
+           backdropFilter: scrolled ? "blur(14px)" : "none",
+           WebkitBackdropFilter: scrolled ? "blur(14px)" : "none",
+           borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
+         }}>
+      <div className="flex items-center justify-between px-6 md:px-10 py-4 md:py-5 gap-4 max-w-[1400px] mx-auto">
+        <a href="#top" className="flex flex-col gap-0.5 group">
+          <span className="font-semibold uppercase tracking-tight text-sm md:text-base leading-none" style={{ color: "var(--text)" }}>Aditya Raj Singh</span>
+          <span className="mono text-[9px] md:text-[10px] uppercase tracking-widest leading-none" style={{ color: "var(--text-mute)" }}>Software Engineer</span>
+        </a>
+        <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          {NAV_LINKS.map(l => (
+            <a key={l.label} href={l.href}
+               className="font-medium uppercase tracking-wider text-sm transition hover:opacity-60 duration-200"
+               style={{ color: "var(--text)" }}>{l.label}</a>
+          ))}
+        </div>
+        <div className="flex md:hidden items-center gap-3">
+          <button onClick={() => setMenuOpen(true)} aria-label="Open menu"
+                  className="flex items-center justify-center w-10 h-10 rounded-md transition-colors"
+                  style={{ background: "var(--bg-elev)", border: "1px solid var(--border)", color: "var(--text)" }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    {menuOpen && (
+      <div className="md:hidden fixed inset-0" style={{ zIndex: 70 }}>
+        <div onClick={() => setMenuOpen(false)} className="absolute inset-0" style={{ background: "rgba(0,0,0,0.5)", backdropFilter: "blur(4px)" }} />
+        <div className="absolute top-0 left-0 bottom-0 flex flex-col"
+             style={{ width: "min(280px, 84vw)", background: "var(--bg)", borderRight: "1px solid var(--border)", padding: "20px", animation: "slideInLeft 0.3s ease-out" }}>
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex flex-col gap-0.5">
+              <span className="font-semibold uppercase tracking-tight text-sm" style={{ color: "var(--text)" }}>Aditya Raj Singh</span>
+              <span className="mono text-[10px] uppercase tracking-widest" style={{ color: "var(--text-mute)" }}>Software Engineer</span>
+            </div>
+            <button onClick={() => setMenuOpen(false)} aria-label="Close menu"
+                    className="flex items-center justify-center w-9 h-9 rounded-md flex-shrink-0"
+                    style={{ background: "var(--bg-elev)", border: "1px solid var(--border)", color: "var(--text)" }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div className="flex flex-col gap-1">
+            {NAV_LINKS.map(l => (
+              <a key={l.label} href={l.href} onClick={() => setMenuOpen(false)}
+                 className="font-medium uppercase tracking-wider text-sm py-3 px-3 rounded-md"
+                 style={{ color: "var(--text)", background: "var(--bg-elev)" }}>{l.label}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+    )}
+    </>
+  );
+};
+
+const FloatingDock = () => (
+  <div className="fixed flex flex-col items-center gap-2.5" style={{ right: 16, bottom: 16, zIndex: 60 }}>
+    <ScrollProgress />
+    <ThemeSwitch className="!h-11 !w-11" />
+  </div>
+);
+
+Object.assign(window, {
+  ThemeProvider, useTheme, ThemeSwitch, TopNav, FloatingDock, ScrollProgress,
+  FadeIn, Magnet, ContactButton, LiveProjectButton, AnimatedText, Placeholder, PortraitPlaceholder, TILE_VARIANTS,
+  motion, useScroll, useTransform, useRef, useState, useEffect, useMemo, useCallback,
+});
+</script>
+
+<!-- ═══════════════════════════════════════════════════════
+     hero-canvas.jsx — Mouse-trail canvas
+═══════════════════════════════════════════════════════ -->
+<script type="text/babel" data-presets="env,react">
+/* global React */
+const { useRef: hcUseRef, useEffect: hcUseEffect } = React;
+
+const HeroCanvas = () => {
+  const canvasRef = hcUseRef(null);
+  const useThemeFn = window.useTheme;
+  const themeCtx = useThemeFn ? useThemeFn() : { theme: "dark" };
+
+  hcUseEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const section = canvas.parentElement;
+    const isLight = themeCtx.theme === "light";
+    const E = { friction: 0.5, trails: 80, size: 50, dampening: 0.025, tension: 0.99 };
+    let lines = [];
+    const pos = { x: 0, y: 0 };
+    let running = true, rafId = 0, initialised = false;
+
+    const resize = () => {
+      const rect = section.getBoundingClientRect();
+      canvas.width = Math.max(rect.width, 1);
+      canvas.height = Math.max(rect.height, 1);
+      if (!initialised) { pos.x = canvas.width / 2; pos.y = canvas.height * 0.55; initialised = true; }
+    };
+
+    const osc = {
+      phase: Math.random() * 2 * Math.PI,
+      offset: isLight ? 220 : 285,
+      frequency: 0.0015,
+      amplitude: 85,
+      value: 0,
+      update() { this.phase += this.frequency; this.value = this.offset + Math.sin(this.phase) * this.amplitude; return this.value; },
+    };
+
+    function Node() { this.x = 0; this.y = 0; this.vx = 0; this.vy = 0; }
+
+    function Line(opts) {
+      this.spring = opts.spring + 0.1 * Math.random() - 0.05;
+      this.friction = E.friction + 0.01 * Math.random() - 0.005;
+      this.nodes = [];
+      for (let i = 0; i < E.size; i++) { const n = new Node(); n.x = pos.x; n.y = pos.y; this.nodes.push(n); }
+    }
+
+    Line.prototype.update = function() {
+      let e = this.spring, t = this.nodes[0];
+      t.vx += (pos.x - t.x) * e; t.vy += (pos.y - t.y) * e;
+      for (let i = 0, len = this.nodes.length; i < len; i++) {
+        t = this.nodes[i];
+        if (i > 0) { const n = this.nodes[i-1]; t.vx += (n.x-t.x)*e; t.vy += (n.y-t.y)*e; t.vx += n.vx*E.dampening; t.vy += n.vy*E.dampening; }
+        t.vx *= this.friction; t.vy *= this.friction; t.x += t.vx; t.y += t.vy; e *= E.tension;
+      }
+    };
+
+    Line.prototype.draw = function() {
+      let n = this.nodes[0].x, i = this.nodes[0].y, e, t, a;
+      ctx.beginPath(); ctx.moveTo(n, i);
+      for (a = 1; a < this.nodes.length - 2; a++) {
+        e = this.nodes[a]; t = this.nodes[a+1];
+        n = 0.5*(e.x+t.x); i = 0.5*(e.y+t.y);
+        ctx.quadraticCurveTo(e.x, e.y, n, i);
+      }
+      e = this.nodes[a]; t = this.nodes[a+1];
+      ctx.quadraticCurveTo(e.x, e.y, t.x, t.y);
+      ctx.stroke(); ctx.closePath();
+    };
+
+    const buildLines = () => { lines = []; for (let i = 0; i < E.trails; i++) lines.push(new Line({ spring: 0.45+(i/E.trails)*0.025 })); };
+
+    const onPointer = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pos.x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      pos.y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+    };
+
+    const render = () => {
+      if (!running) return;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.globalCompositeOperation = isLight ? "multiply" : "lighter";
+      const hue = Math.round(osc.update());
+      ctx.strokeStyle = isLight ? `hsla(${hue},70%,35%,0.04)` : `hsla(${hue},100%,50%,0.025)`;
+      ctx.lineWidth = 10;
+      for (let i = 0; i < E.trails; i++) { lines[i].update(); lines[i].draw(); }
+      rafId = requestAnimationFrame(render);
+    };
+
+    resize(); buildLines(); rafId = requestAnimationFrame(render);
+    window.addEventListener("mousemove", onPointer);
+    window.addEventListener("touchmove", onPointer, { passive: true });
+    window.addEventListener("resize", resize);
+
+    return () => {
+      running = false; cancelAnimationFrame(rafId);
+      window.removeEventListener("mousemove", onPointer);
+      window.removeEventListener("touchmove", onPointer);
+      window.removeEventListener("resize", resize);
+    };
+  }, [themeCtx.theme]);
+
+  return <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" style={{ zIndex: 0 }} />;
+};
+
+Object.assign(window, { HeroCanvas });
+</script>
+
+<!-- ═══════════════════════════════════════════════════════
+     pixel-grid.jsx — PixelCanvas + PixelTechGrid
+═══════════════════════════════════════════════════════ -->
+<script type="text/babel" data-presets="env,react">
+/* global React */
+const { useRef: pgUseRef, useEffect: pgUseEffect, useCallback: pgUseCallback } = React;
+
+const createPixel = (ctx, canvas, x, y, color, baseSpeed, delay) => {
+  const rand = (min, max) => Math.random() * (max - min) + min;
+  const p = {
+    x, y, color, ctx,
+    speed: rand(0.1, 0.9) * baseSpeed,
+    size: 0, sizeStep: Math.random() * 0.4,
+    minSize: 0.5, maxSizeInt: 2, maxSize: rand(0.5, 2),
+    delay, counter: 0,
+    counterStep: Math.random() * 4 + (canvas.width + canvas.height) * 0.01,
+    isIdle: false, isReverse: false, isShimmer: false,
+    draw() { const offset = p.maxSizeInt*0.5-p.size*0.5; ctx.fillStyle=p.color; ctx.fillRect(p.x+offset, p.y+offset, p.size, p.size); },
+    appear() {
+      p.isIdle = false;
+      if (p.counter <= p.delay) { p.counter += p.counterStep; return; }
+      if (p.size >= p.maxSize) p.isShimmer = true;
+      if (p.isShimmer) p.shimmer(); else p.size += p.sizeStep;
+      p.draw();
+    },
+    disappear() {
+      p.isShimmer = false; p.counter = 0;
+      if (p.size <= 0) { p.isIdle = true; return; }
+      p.size -= 0.1; p.draw();
+    },
+    shimmer() {
+      if (p.size >= p.maxSize) p.isReverse = true;
+      else if (p.size <= p.minSize) p.isReverse = false;
+      if (p.isReverse) p.size -= p.speed; else p.size += p.speed;
+    },
+  };
+  return p;
+};
+
+const PixelCanvas = ({ colors, gap = 5, speed = 30 }) => {
+  const canvasRef = pgUseRef(null);
+  const wrapRef = pgUseRef(null);
+  const pixelsRef = pgUseRef([]);
+  const animationRef = pgUseRef(0);
+  const lastFrameRef = pgUseRef(performance.now());
+  const reducedMotionRef = pgUseRef(false);
+
+  const init = pgUseCallback(() => {
+    const canvas = canvasRef.current, wrap = wrapRef.current;
+    if (!canvas || !wrap) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const { width, height } = wrap.getBoundingClientRect();
+    const w = Math.floor(width), h = Math.floor(height);
+    if (w === 0 || h === 0) return;
+    canvas.width = w; canvas.height = h;
+    canvas.style.width = `${w}px`; canvas.style.height = `${h}px`;
+    const effectiveSpeed = reducedMotionRef.current ? 0 : Math.min(speed, 100) * 0.001;
+    const pixels = [];
+    for (let x = 0; x < w; x += gap) {
+      for (let y = 0; y < h; y += gap) {
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const dx = x - w/2, dy = y - h/2;
+        const delay = reducedMotionRef.current ? 0 : Math.sqrt(dx*dx+dy*dy);
+        pixels.push(createPixel(ctx, canvas, x, y, color, effectiveSpeed, delay));
+      }
+    }
+    pixelsRef.current = pixels;
+  }, [colors, gap, speed]);
+
+  const animate = pgUseCallback((mode) => {
+    cancelAnimationFrame(animationRef.current);
+    const frameInterval = 1000 / 60;
+    const loop = () => {
+      animationRef.current = requestAnimationFrame(loop);
+      const now = performance.now(), elapsed = now - lastFrameRef.current;
+      if (elapsed < frameInterval) return;
+      lastFrameRef.current = now - (elapsed % frameInterval);
+      const canvas = canvasRef.current, ctx = canvas && canvas.getContext("2d");
+      if (!canvas || !ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const pixels = pixelsRef.current;
+      for (const pixel of pixels) pixel[mode]();
+      if (pixels.every(p => p.isIdle)) cancelAnimationFrame(animationRef.current);
+    };
+    animationRef.current = requestAnimationFrame(loop);
+  }, []);
+
+  pgUseEffect(() => {
+    reducedMotionRef.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    init();
+    const resizeObserver = new ResizeObserver(() => init());
+    if (wrapRef.current) resizeObserver.observe(wrapRef.current);
+    const card = wrapRef.current && wrapRef.current.parentElement;
+    const handleEnter = () => animate("appear");
+    const handleLeave = () => animate("disappear");
+    card && card.addEventListener("mouseenter", handleEnter);
+    card && card.addEventListener("mouseleave", handleLeave);
+    return () => {
+      resizeObserver.disconnect();
+      cancelAnimationFrame(animationRef.current);
+      card && card.removeEventListener("mouseenter", handleEnter);
+      card && card.removeEventListener("mouseleave", handleLeave);
+    };
+  }, [init, animate]);
+
+  return (
+    <div ref={wrapRef} className="absolute inset-0 overflow-hidden pointer-events-none">
+      <canvas ref={canvasRef} className="block" />
+    </div>
+  );
+};
+
+const TECHS = [
+  { row: 1, col: 1, name: "Python",      glyph: "Py", brand: "#3776AB", brandDark: "#5A9FD4", pixelColors: ["#3776AB","#FFD43B","#5A9FD4"] },
+  { row: 1, col: 2, name: "TypeScript",  glyph: "Ts", brand: "#3178C6", brandDark: "#5DA0DE", pixelColors: ["#3178C6","#5DA0DE"] },
+  { row: 1, col: 3, name: "Rust",        glyph: "Rs", brand: "#CE412B", brandDark: "#E5654C", pixelColors: ["#CE412B","#E5654C","#000000"] },
+  { row: 1, col: 4, name: "Java",        glyph: "Jv", brand: "#ED8B00", brandDark: "#FFB04D", pixelColors: ["#ED8B00","#FFB04D","#5382A1"] },
+  { row: 1, col: 5, name: "JavaScript",  glyph: "Js", brand: "#C9A100", brandDark: "#F7DF1E", pixelColors: ["#F7DF1E","#C9A100"] },
+  { row: 2, col: 1, name: "React",       glyph: "Rx", brand: "#0094B3", brandDark: "#61DAFB", pixelColors: ["#61DAFB","#0094B3"] },
+  { row: 3, col: 1, name: "Django",      glyph: "Dj", brand: "#0C4B33", brandDark: "#44B78B", pixelColors: ["#0C4B33","#44B78B","#0C4B33"] },
+  { row: 2, col: 5, name: "PostgreSQL",  glyph: "Pg", brand: "#336791", brandDark: "#7AB6E0", pixelColors: ["#336791","#7AB6E0"] },
+  { row: 3, col: 5, name: "OpenCV",      glyph: "Cv", brand: "#5C3EE8", brandDark: "#9078F0", pixelColors: ["#5C3EE8","#9078F0","#FF1A2D"] },
+  { row: 4, col: 1, name: "Tailwind",    glyph: "Tw", brand: "#06B6D4", brandDark: "#38BDF8", pixelColors: ["#06B6D4","#38BDF8"] },
+  { row: 4, col: 2, name: "Three.js",    glyph: "3D", brand: "#1B1B1B", brandDark: "#F4F4F1", pixelColors: ["#888888","#444444","#CCCCCC"] },
+  { row: 4, col: 3, name: "Spring Boot", glyph: "Sb", brand: "#3E7D26", brandDark: "#6DB33F", pixelColors: ["#3E7D26","#6DB33F"] },
+  { row: 4, col: 4, name: "Linux",       glyph: "Lx", brand: "#B27800", brandDark: "#FCC624", pixelColors: ["#FCC624","#B27800"] },
+  { row: 4, col: 5, name: "Git",         glyph: "Gt", brand: "#F05032", brandDark: "#FF7259", pixelColors: ["#F05032","#FF7259"] },
+];
+
+const PixelTechCard = ({ tech }) => {
+  const useThemeFn = window.useTheme;
+  const themeCtx = useThemeFn ? useThemeFn() : { theme: "dark" };
+  const brand = themeCtx.theme === "dark" ? tech.brandDark : tech.brand;
+  const onEnter = (e) => {
+    e.currentTarget.style.boxShadow = `0 8px 24px -8px ${brand}55, inset 0 0 0 1px ${brand}66`;
+    const inner = e.currentTarget.querySelector("[data-mark]");
+    if (inner) inner.style.color = brand;
+  };
+  const onLeave = (e) => {
+    e.currentTarget.style.boxShadow = "none";
+    const inner = e.currentTarget.querySelector("[data-mark]");
+    if (inner) inner.style.color = "var(--text-mute)";
+  };
+  return (
+    <div className="group relative grid place-items-center overflow-hidden cursor-pointer select-none transition-shadow duration-300"
+         style={{ gridRow: tech.row, gridColumn: tech.col, background: "var(--bg-elev)" }}
+         onMouseEnter={onEnter} onMouseLeave={onLeave}>
+      <PixelCanvas colors={tech.pixelColors} gap={5} speed={30} />
+      <div data-mark className="relative z-[1] flex flex-col items-center gap-1.5 transition-transform duration-300 group-hover:scale-110" style={{ color: "var(--text-mute)" }}>
+        <div className="font-black leading-none transition-colors duration-300" style={{ fontSize: "clamp(1.5rem, 3vw, 2.25rem)" }}>{tech.glyph}</div>
+        <div className="mono text-[9px] sm:text-[10px] uppercase tracking-widest font-medium whitespace-nowrap">{tech.name}</div>
+      </div>
+    </div>
+  );
+};
+
+const PixelTechGrid = ({ badge = "Tech Stack", heading = "Languages, frameworks & tools I ship with" }) => (
+  <div className="grid grid-cols-5 w-full rounded-3xl overflow-hidden"
+       style={{ gridTemplateRows: "repeat(4, clamp(80px, 12vw, 130px))", gap: "1px", background: "var(--border)", border: "1px solid var(--border)" }}>
+    {TECHS.map(t => <PixelTechCard key={t.name} tech={t} />)}
+    <div className="flex flex-col items-center justify-center gap-3 sm:gap-4 md:gap-5 px-3 sm:px-4 text-center"
+         style={{ gridColumn: "2 / span 3", gridRow: "2 / span 2", background: "var(--bg-elev)" }}>
+      <span className="inline-flex items-center px-3 py-1 text-[10px] sm:text-xs font-medium rounded-full mono uppercase tracking-widest"
+            style={{ background: "var(--bg)", border: "1px solid var(--border)", color: "var(--text-mute)" }}>{badge}</span>
+      <h3 className="font-medium leading-tight tracking-tight max-w-[440px]"
+          style={{ color: "var(--text)", fontSize: "clamp(0.95rem, 1.8vw, 1.6rem)" }}>{heading}</h3>
+    </div>
+  </div>
+);
+
+Object.assign(window, { PixelTechGrid, PixelCanvas });
+</script>
+
+<!-- ═══════════════════════════════════════════════════════
+     flow-field-background.jsx — NeuralBackground
+═══════════════════════════════════════════════════════ -->
+<script type="text/babel" data-presets="env,react">
+/* global React */
+const { useEffect: nbUseEffect, useRef: nbUseRef } = React;
+
+const NeuralBackground = ({
+  color = "#7C5CE0",
+  trailOpacity = 0.12,
+  particleCount = 350,
+  speed = 0.8,
+  className = "",
+  style = {},
+}) => {
+  const canvasRef = nbUseRef(null);
+  const containerRef = nbUseRef(null);
+  const themeCtx = (window.useTheme && window.useTheme()) || { theme: "dark" };
+  const isLight = themeCtx.theme === "light";
+  const trailRgb = isLight ? "244, 244, 241" : "12, 12, 12";
+  const bgColor = isLight ? "#F4F4F1" : "#0C0C0C";
+  const particleColor = color === "#7C5CE0" && isLight ? "#5B3FBF" : color;
+
+  nbUseEffect(() => {
+    const canvas = canvasRef.current, container = containerRef.current;
+    if (!canvas || !container) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    let width = container.clientWidth, height = container.clientHeight;
+    let particles = [], animationFrameId = 0;
+    const mouse = { x: -1000, y: -1000 };
+
+    class Particle {
+      constructor() { this.x = Math.random()*width; this.y = Math.random()*height; this.vx=0; this.vy=0; this.age=0; this.life=Math.random()*200+100; }
+      update() {
+        const angle = (Math.cos(this.x*0.005)+Math.sin(this.y*0.005))*Math.PI;
+        this.vx += Math.cos(angle)*0.2*speed; this.vy += Math.sin(angle)*0.2*speed;
+        const dx=mouse.x-this.x, dy=mouse.y-this.y, dist=Math.sqrt(dx*dx+dy*dy), ir=180;
+        if (dist < ir) { const f=(ir-dist)/ir; this.vx -= dx*f*0.08; this.vy -= dy*f*0.08; }
+        this.x+=this.vx; this.y+=this.vy; this.vx*=0.95; this.vy*=0.95; this.age++;
+        if (this.age>this.life) this.reset();
+        if (this.x<0) this.x=width; if (this.x>width) this.x=0;
+        if (this.y<0) this.y=height; if (this.y>height) this.y=0;
+      }
+      reset() { this.x=Math.random()*width; this.y=Math.random()*height; this.vx=0; this.vy=0; this.age=0; this.life=Math.random()*200+100; }
+      draw(ctx2) {
+        ctx2.fillStyle = particleColor;
+        const alpha = 1-Math.abs((this.age/this.life)-0.5)*2;
+        ctx2.globalAlpha = alpha;
+        ctx2.fillRect(this.x, this.y, 1.5, 1.5);
+      }
+    }
+
+    const init = () => {
+      const dpr = window.devicePixelRatio || 1;
+      width = container.clientWidth; height = container.clientHeight;
+      canvas.width = width*dpr; canvas.height = height*dpr;
+      ctx.setTransform(1,0,0,1,0,0); ctx.scale(dpr,dpr);
+      canvas.style.width=`${width}px`; canvas.style.height=`${height}px`;
+      particles = [];
+      for (let i=0; i<particleCount; i++) particles.push(new Particle());
+    };
+
+    const animate = () => {
+      ctx.fillStyle=`rgba(${trailRgb},${trailOpacity})`; ctx.fillRect(0,0,width,height);
+      particles.forEach(p => { p.update(); p.draw(ctx); });
+      animationFrameId = requestAnimationFrame(animate);
+    };
+
+    const handleResize = () => init();
+    const handleMouseMove = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x=e.clientX-rect.left, y=e.clientY-rect.top;
+      if (x>=0&&x<=width&&y>=0&&y<=height) { mouse.x=x; mouse.y=y; } else { mouse.x=-1000; mouse.y=-1000; }
+    };
+    const handleMouseLeave = () => { mouse.x=-1000; mouse.y=-1000; };
+
+    init(); animate();
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("mouseleave", handleMouseLeave);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseleave", handleMouseLeave);
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, [color, trailOpacity, particleCount, speed, trailRgb, particleColor]);
+
+  return (
+    <div ref={containerRef} className={`relative w-full h-full overflow-hidden ${className}`} style={{ background: bgColor, ...style }}>
+      <canvas ref={canvasRef} className="block w-full h-full" />
+    </div>
+  );
+};
+
+Object.assign(window, { NeuralBackground });
+</script>
+
+<!-- ═══════════════════════════════════════════════════════
+     sections.jsx — All page sections
+═══════════════════════════════════════════════════════ -->
+<script type="text/babel" data-presets="env,react">
+/* global React, FadeIn, Magnet, ContactButton, LiveProjectButton, AnimatedText, Placeholder, PortraitPlaceholder, TILE_VARIANTS, ThemeSwitch, PixelTechGrid, PixelCanvas, HeroCanvas, motion, useScroll, useTransform */
+const { useState: sUseState, useEffect: sUseEffect, useRef: sUseRef } = React;
+
+/* ── PROJECTS DATA ── */
+const PROJECTS = [
+  {
+    n: "01",
+    name: "BeatBoxing",
+    category: "Hackathon (Winner) · HopHacks 2025",
+    blurb: "Browser based multiplayer rhythm game. Boxing moves tracked via webcam (OpenCV) drive the beat.3rd Overall, 3rd Gaming Track (John Hopkins University).",
+    live: "https://beat-boxing-liard.vercel.app/",
+    tags: ["Rust", "SpaceTimeDB", "OpenCV", "React"],
+    images: ["GAMEPLAY_01", "GAMEPLAY_02", "HERO_SHOT"],
+    hue: 320,
+    logo: "assets/beatboxing-logo.png",
+    heroImg: "assets/beatboxing-title.png",
+    gallery: ["assets/beatboxing-songselect.png"]
+  },
+  {
+    n: "02",
+    name: "OALDS",
+    category: "Full-Stack · Class Project",
+    blurb: "Orbital Asset & Launch Display System — track rocket launches in real time on an interactive 3D globe. \"A Class Project\" → launched Falcon 9 into orbit.",
+    live: " https://oalds-aditya.onrender.com/",
+    tags: ["Django", "PostgreSQL", "Three.js"],
+    images: ["GLOBE_VIEW", "LAUNCH_FEED", "DASHBOARD"],
+    hue: 220,
+    logo: "assets/oalds-logo.png",
+    heroImg: "assets/oalds-mission-control.png",
+    gallery: ["assets/oalds-launch-sites.png"]
+  },
+  {
+    n: "03",
+    name: "VoxDiff",
+    category: "Hackathon · Google AI Catalyst 2025",
+    blurb: "A voice-first coding assistant. Speak changes, hear confirmations, watch edits apply live. Built for developers who want to code with their hands free.",
+    live: "https://github.com/asingh20-tech/hackathon",
+    tags: ["Python", "JavaScript", "Agentic AI"],
+    images: ["VOICE_UI", "DIFF_VIEW", "DEMO_SHOT"],
+    hue: 30,
+    logo: null,
+    heroImg: "assets/voxdiff-app.png",
+    gallery: ["assets/voxdiff-sketch.png"],
+    video: "https://www.youtube.com/embed/kOtDl2oor9w"
+  }
+];
+
+/* ── HERO (Projects accordion) ── */
+const ProjectAccordionItem = ({ project, index, isOpen, onToggle }) => (
+  <div className="rounded-2xl overflow-hidden"
+       style={{ background:"var(--bg-elev)", border: isOpen?"1px solid var(--text)":"1px solid var(--border)", boxShadow: isOpen?"0 16px 40px -20px rgba(0,0,0,0.5)":"none", transition:"border-color 0.25s, box-shadow 0.25s" }}>
+    <button onClick={onToggle}
+            className="w-full flex items-center gap-3 sm:gap-4 md:gap-6 px-4 sm:px-5 md:px-7 py-3 sm:py-3.5 md:py-4 text-left cursor-pointer"
+            style={{ background:"transparent" }}>
+      <div className="font-black leading-none hero-heading flex-shrink-0" style={{ fontSize:"clamp(1.4rem, 2.5vw, 2rem)" }}>{project.n}</div>
+      <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+        <h3 className="font-medium uppercase leading-tight tracking-tight truncate" style={{ color:"var(--text)", fontSize:"clamp(0.95rem, 1.4vw, 1.2rem)" }}>{project.name}</h3>
+        <div className="mono uppercase tracking-widest truncate" style={{ color:"var(--text-mute)", fontSize:"0.65rem" }}>{project.category}</div>
+      </div>
+      <div className="hidden sm:flex flex-wrap gap-1.5 max-w-[35%] justify-end">
+        {project.tags.slice(0,3).map(t => (
+          <span key={t} className="mono uppercase tracking-widest rounded-full px-2.5 py-0.5"
+                style={{ border:"1px solid var(--border-strong)", color:"var(--text-mute)", fontSize:"0.6rem" }}>{t}</span>
+        ))}
+      </div>
+      <motion.div animate={{ rotate: isOpen ? 90 : 0 }} transition={{ duration:0.3, ease:"easeOut" }}
+                  className="flex-shrink-0" style={{ color: isOpen?"var(--text)":"var(--text-dim)" }}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+      </motion.div>
+    </button>
+
+    <motion.div initial={false} animate={{ height: isOpen?"auto":0, opacity: isOpen?1:0 }}
+                transition={{ duration:0.45, ease:[0.16,1,0.3,1] }} style={{ overflow:"hidden" }}>
+      <div className="px-4 sm:px-5 md:px-7 pb-5 md:pb-7" style={{ borderTop:"1px solid var(--border)", paddingTop:"1rem" }}>
+        <div className="flex gap-3 sm:gap-4 mb-4 md:mb-5">
+          <div className="flex flex-col gap-3 sm:gap-4" style={{ flexBasis:"40%" }}>
+            {project.logo ? (
+              <>
+                <div className="rounded-2xl flex items-center justify-center p-4 sm:p-6 overflow-hidden"
+                     style={{ background:"#0c0c0c", border:"1px solid var(--border)", height:"clamp(110px, 14vw, 180px)" }}>
+                  <img src={project.logo} alt={project.name} className="max-w-full max-h-full object-contain" />
+                </div>
+                {project.gallery && project.gallery[0] ? (
+                  <div className="rounded-2xl overflow-hidden" style={{ background:"#000", border:"1px solid var(--border)", height:"clamp(140px, 18vw, 240px)" }}>
+                    <img src={project.gallery[0]} alt={`${project.name} additional`} className="w-full h-full" style={{ objectFit:"cover", objectPosition:"center" }} />
+                  </div>
+                ) : (
+                  <Placeholder label={project.images[1]} rounded="rounded-2xl" style={{ height:"clamp(140px, 18vw, 240px)", width:"100%" }} />
+                )}
+              </>
+            ) : project.gallery && project.gallery[0] ? (
+              <div className="rounded-2xl overflow-hidden" style={{ background:"#000", border:"1px solid var(--border)", minHeight:"clamp(260px, 32vw, 430px)", height:"100%" }}>
+                <img src={project.gallery[0]} alt={project.name} className="w-full h-full" style={{ objectFit:"cover", objectPosition:"center" }} />
+              </div>
+            ) : (
+              <>
+                <Placeholder label={project.images[0]} rounded="rounded-2xl" style={{ height:"clamp(110px, 14vw, 180px)", width:"100%" }} />
+                <Placeholder label={project.images[1]} rounded="rounded-2xl" style={{ height:"clamp(140px, 18vw, 240px)", width:"100%" }} />
+              </>
+            )}
+          </div>
+          <div style={{ flexBasis:"60%" }}>
+            {project.heroImg ? (
+              <div className="rounded-2xl overflow-hidden h-full w-full" style={{ background:"#000", border:"1px solid var(--border)", minHeight:"clamp(260px, 32vw, 430px)" }}>
+                <img src={project.heroImg} alt={project.name} className="w-full h-full" style={{ objectFit:"cover", objectPosition:"center" }} />
+              </div>
+            ) : (
+              <Placeholder label={project.images[2]} rounded="rounded-2xl"
+                           style={{ height:"100%", minHeight:"clamp(260px, 32vw, 430px)", width:"100%",
+                                    background:`radial-gradient(circle at 40% 40%, oklch(0.40 0.15 ${project.hue}) 0%, oklch(0.18 0.06 ${project.hue}) 55%, #0c0c0c 100%)` }} />
+            )}
+          </div>
+        </div>
+        <p className="font-light leading-relaxed max-w-3xl mb-4 md:mb-5" style={{ color:"var(--text-mute)", fontSize:"clamp(0.85rem, 1.1vw, 1rem)" }}>{project.blurb}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <LiveProjectButton href={project.live} />
+          {project.video && (
+            <a href={project.video.replace("/embed/","/watch?v=")} target="_blank" rel="noreferrer"
+               className="inline-flex items-center justify-center gap-2 rounded-full font-medium uppercase tracking-widest transition px-6 py-2.5 sm:px-8 sm:py-3 text-xs sm:text-sm"
+               style={{ border:"2px solid var(--text)", color:"var(--text)", background:"transparent" }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" />
+              </svg>
+              <span>YouTube</span>
+            </a>
+          )}
+          <div className="flex flex-wrap gap-1.5">
+            {project.tags.map(t => (
+              <span key={t} className="mono uppercase tracking-widest rounded-full px-2.5 py-0.5"
+                    style={{ border:"1px solid var(--border-strong)", color:"var(--text-mute)", fontSize:"0.6rem" }}>{t}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  </div>
+);
+
+const HeroSection = () => {
+  const [openIdx, setOpenIdx] = sUseState(0);
+  return (
+    <section data-screen-label="01 Hero" className="relative min-h-screen flex flex-col px-4 sm:px-6 md:px-8 pt-48 sm:pt-52 md:pt-60 pb-12 md:pb-16" style={{ overflowX:"clip" }}>
+      <FadeIn y={-10} className="mb-8 md:mb-10">
+        <h1 className="hero-heading font-black uppercase tracking-tight leading-none" style={{ fontSize:"clamp(2.25rem, 6vw, 5rem)" }}>Projects</h1>
+      </FadeIn>
+      <div className="flex flex-col gap-2 sm:gap-3">
+        {PROJECTS.map((p, i) => (
+          <FadeIn key={p.n} delay={i*0.06} y={20}>
+            <ProjectAccordionItem project={p} index={i} isOpen={openIdx===i} onToggle={() => setOpenIdx(openIdx===i ? -1 : i)} />
+          </FadeIn>
+        ))}
+      </div>
+      <FadeIn delay={0.4} y={20} className="mt-8 md:mt-10">
+        <p className="font-light uppercase tracking-wide leading-snug max-w-md" style={{ color:"var(--text-mute)", fontSize:"clamp(0.75rem, 1vw, 0.95rem)" }}></p>
+      </FadeIn>
+    </section>
+  );
+};
+
+/* ── EDUCATION ── */
+const SCHOOLS = [
+  { name:"State University of New York at Oswego", short:"SUNY Oswego", degree:"B.S. Computer Science", dates:"2025 — 2028", badge:"GPA 3.8", clubs:["CSA","Data","Robotics"], logo:"assets/suny-oswego-seal.png", brand:"#1E5631", brandDark:"#3DBB6F", pixelColors:["#FFFFFF","#1E5631","#3DBB6F"] },
+  { name:"Indian Institute of Technology Madras", short:"IIT Madras", degree:"Foundation of Data Science & Applications", dates:"2024 — 2025", badge:"Python (Programming Language)", clubs:null, logo:"assets/iit-madras-seal.png", brand:"#8B4513", brandDark:"#E5B33D", pixelColors:["#8B4513","#E5B33D","#C46B0F"] }
+];
+
+const EducationCard = ({ school }) => {
+  const useThemeFn = window.useTheme;
+  const themeCtx = useThemeFn ? useThemeFn() : { theme:"dark" };
+  const brand = themeCtx.theme === "dark" ? school.brandDark : school.brand;
+  const onEnter = (e) => { e.currentTarget.style.boxShadow = `0 12px 40px -16px ${brand}66, inset 0 0 0 1px ${brand}88`; };
+  const onLeave = (e) => { e.currentTarget.style.boxShadow = "none"; };
+
+  return (
+    <div className="group relative overflow-hidden rounded-2xl transition-shadow duration-300 cursor-default"
+         style={{ background:"var(--bg-elev)", border:"1px solid var(--border)" }}
+         onMouseEnter={onEnter} onMouseLeave={onLeave}>
+      <PixelCanvas colors={school.pixelColors} gap={5} speed={30} />
+      <div className="relative z-[1] flex items-center gap-4 sm:gap-5 md:gap-6 p-4 sm:p-5 md:p-6">
+        <div className="flex-shrink-0 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
+             style={{ width:"clamp(64px, 8vw, 96px)", height:"clamp(64px, 8vw, 96px)", background:"var(--bg-card)", border:"1px solid var(--border)", padding:"clamp(6px, 0.8vw, 10px)" }}>
+          <img src={school.logo} alt={school.short} className="max-w-full max-h-full object-contain" style={{ filter:"drop-shadow(0 2px 6px rgba(0,0,0,0.3))" }} />
+        </div>
+        <div className="flex-1 min-w-0 flex flex-col gap-1.5 sm:gap-2">
+          <div className="flex flex-col gap-0.5">
+            <h3 className="font-semibold leading-tight" style={{ color:"var(--text)", fontSize:"clamp(1rem, 1.6vw, 1.35rem)" }}>{school.degree}</h3>
+            <p className="font-light leading-snug" style={{ color:"var(--text-mute)", fontSize:"clamp(0.8rem, 1.15vw, 0.95rem)" }}>{school.name}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-0.5">
+            <span className="mono text-[9px] sm:text-[10px] uppercase tracking-widest" style={{ color:"var(--text-mute)" }}>{school.dates}</span>
+            <span className="mono text-[9px] sm:text-[10px] uppercase tracking-widest rounded-full px-2.5 py-0.5 transition-colors duration-300"
+                  style={{ border:`1px solid ${brand}55`, color:brand, background:`${brand}12` }}>{school.badge}</span>
+            {school.clubs && (
+              <span className="mono text-[9px] sm:text-[10px] uppercase tracking-widest" style={{ color:"var(--text-mute)" }}>
+                <span style={{ color:"var(--text-dim)" }}>Clubs:</span>{" "}{school.clubs.join(" · ")}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const EducationSection = () => (
+  <section id="education" className="relative px-4 sm:px-6 md:px-8 pt-20 sm:pt-24 md:pt-28 pb-6 md:pb-8 overflow-hidden">
+    <div className="w-full">
+      <FadeIn y={30} className="mb-10 md:mb-12">
+        <h2 className="hero-heading font-black uppercase leading-none tracking-tight" style={{ fontSize:"clamp(2.25rem, 7vw, 7rem)" }}>Education</h2>
+      </FadeIn>
+      <div className="flex flex-col gap-3 sm:gap-4">
+        {SCHOOLS.map((s,i) => (
+          <FadeIn key={s.short} delay={i*0.1} y={30}><EducationCard school={s} /></FadeIn>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+/* ── TECH STACK ── */
+const SKILL_GROUPS = [
+  { label:"Languages",      hint:"Things I write code in",  chipColors:["#22D3EE","#3B82F6","#F4F4F1"], items:["Python","TypeScript","JavaScript","Java","Rust","C","Scala","Clojure","SQL","HTML5","CSS"] },
+  { label:"Tech & Frameworks", hint:"Stacks I build on",   chipColors:["#A855F7","#E0457C","#F4F4F1"], items:["React","Django","Spring Boot","Tailwind CSS","Three.js","REST APIs","Neural Networks (ANN, CNN, RNN)","AI/ML/DL","OpenCV","Agentic AI","Logic Programming","SpaceTimeDB"] },
+  { label:"Tools",          hint:"Day-to-day workflow",     chipColors:["#F59E0B","#FCD34D","#F4F4F1"], items:["Git","GitHub","Linux","PostgreSQL","MySQL","AutoCAD","Power BI","SSMS","SSRS","Azure DevOps"] },
+  { label:"Soft Skills",    hint:"How I work with people",  chipColors:["#10B981","#34D399","#F4F4F1"], items:["Time Management","Public Speaking","Communication & Interpersonal","Leadership"] }
+];
+
+const SkillChip = ({ label, colors }) => (
+  <span className="skill-chip relative overflow-hidden inline-flex items-center rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium tracking-wide cursor-default" style={{ isolation:"isolate" }}>
+    <PixelCanvas colors={colors} gap={3} speed={45} />
+    <span className="relative z-[1]" style={{ pointerEvents:"none" }}>{label}</span>
+  </span>
+);
+
+const TechStackSection = () => (
+  <section id="stack" className="relative px-4 sm:px-6 md:px-8 pt-6 md:pt-8 pb-24 sm:pb-28 md:pb-32 overflow-hidden">
+    <div className="w-full">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
+        <FadeIn y={30}>
+          <h2 className="hero-heading font-black uppercase leading-none tracking-tight" style={{ fontSize:"clamp(2.5rem, 9vw, 9.5rem)" }}>TECH STACK</h2>
+        </FadeIn>
+      </div>
+
+      <FadeIn y={30} className="mb-12 md:mb-16">
+        <div className="rounded-3xl p-6 sm:p-8 md:p-10" style={{ background:"var(--bg-elev)", border:"1px solid var(--border)" }}>
+          <div className="flex items-center gap-3 mb-8 md:mb-10">
+            <span className="mono text-xs sm:text-sm" style={{ color:"var(--text-mute)" }}>&lt;/&gt;</span>
+            <h3 className="font-semibold tracking-tight" style={{ color:"var(--text)", fontSize:"clamp(1.15rem, 2vw, 1.6rem)" }}>Technical Skills</h3>
+          </div>
+          <div className="grid md:grid-cols-2 gap-x-8 md:gap-x-12 gap-y-8 md:gap-y-10">
+            {SKILL_GROUPS.map(group => (
+              <div key={group.label} className="flex flex-col gap-4">
+                <div className="flex items-baseline gap-3">
+                  <h4 className="font-medium" style={{ color:"var(--text)", fontSize:"clamp(0.95rem, 1.3vw, 1.1rem)" }}>{group.label}</h4>
+                </div>
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                  {group.items.map(s => <SkillChip key={s} label={s} colors={group.chipColors || ["#7C5CE0","#22D3EE","#E0457C","#F4F4F1"]} />)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </FadeIn>
+
+      <div className="grid md:grid-cols-2 gap-4 sm:gap-5 md:gap-6 mb-16">
+        <FadeIn y={20}>
+          <div className="rounded-3xl p-6 sm:p-7 md:p-8 h-full" style={{ background:"var(--bg-elev)", border:"1px solid var(--border)" }}>
+            <div className="mono text-[10px] uppercase tracking-widest mb-4" style={{ color:"var(--text-dim)" }}>Certifications</div>
+            <ul className="flex flex-col gap-3">
+              <li className="flex items-start gap-3">
+                <span className="mono text-xs mt-1" style={{ color:"var(--text-dim)" }}>01</span>
+                <div className="flex-1">
+                  <div className="font-medium" style={{ color:"var(--text)" }}>Oracle Cloud Infrastructure AI Associate</div>
+                  <div className="mono text-[10px] uppercase tracking-widest mt-1" style={{ color:"var(--text-mute)" }}>Oracle</div>
+                  <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=9B24C1069C599A64B198F9B9F12E0267034DD10D41398558ADFA2B7B7FDBB254"
+                     target="_blank" rel="noreferrer"
+                     className="inline-flex items-center gap-1.5 rounded-full mt-3 transition-all duration-200 hover:scale-[1.02]"
+                     style={{ border:"1px solid var(--border-strong)", color:"var(--text)", padding:"6px 14px", fontSize:"0.78rem", fontWeight:500 }}>
+                    <span>Show credential</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    </svg>
+                  </a>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="mono text-xs mt-1" style={{ color:"var(--text-dim)" }}>02</span>
+                <div>
+                  <div className="font-medium" style={{ color:"var(--text)" }}>Foundation of Data Science & Applications</div>
+                  <div className="mono text-[10px] uppercase tracking-widest mt-1" style={{ color:"var(--text-mute)" }}>IIT Madras</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </FadeIn>
+        <FadeIn y={20} delay={0.1}>
+          <div className="rounded-3xl p-6 sm:p-7 md:p-8 h-full" style={{ background:"var(--bg-elev)", border:"1px solid var(--border)" }}>
+            <div className="mono text-[10px] uppercase tracking-widest mb-4" style={{ color:"var(--text-dim)" }}>Leadership</div>
+            <ul className="flex flex-col gap-3">
+              <li className="flex items-start gap-3">
+                <span className="mono text-xs mt-1" style={{ color:"var(--text-dim)" }}>VP</span>
+                <div>
+                  <div className="font-medium" style={{ color:"var(--text)" }}>Vice President — Computer Science Association</div>
+                  <div className="mono text-[10px] uppercase tracking-widest mt-1" style={{ color:"var(--text-mute)" }}>SUNY Oswego · Feb 2026 — Present</div>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="mono text-xs mt-1" style={{ color:"var(--text-dim)" }}>ORG</span>
+                <div>
+                  <div className="font-medium" style={{ color:"var(--text)" }}>Hackathon Organiser & Lead Coordinator</div>
+                  <div className="mono text-[10px] uppercase tracking-widest mt-1" style={{ color:"var(--text-mute)" }}>LakerHacks · Feb — Apr 2026</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </FadeIn>
+      </div>
+    </div>
+  </section>
+);
+
+/* ── EXPERIENCE ── */
+const EXPERIENCES = [
+  { role:"Software Engineer Intern", company:"Idencia", dates:"May 2026 — Aug 2026 · 4 mos",
+    desc:"Software Engineer Intern at Idencia, a leading provider of digital identity solutions. Contributed to the development of data visualization dashboards and infrastructure automation.",
+    achievements:["Developed dashboards using Power BI for data visualization.","Worked with SSMS and SQL for data analysis and reporting.", "Utilizing ARM templates for infrastructure as code, and Setting up Development Environments.","Implemented CI/CD pipelines using Azure DevOps and AWS for efficient deployment and version control."],
+    skills:[".NET","C#","SQL","Power BI","SSMS","ARM Templates","Azure DevOps","AWS","Deployment","Code Review","Agile"],
+    logo:"assets/idencia-logo.png" },
+  { role:"Resident Assistant", company:"Residence Life and Housing · SUNY Oswego", dates:"Aug 2026 — Present",
+    desc:"Serve as a planner, coordinator, and supervisor of social and educational activities occurring in the residence hall and elsewhere on campus.",
+    achievements:["Advise residents on academic, personal, and social matters","Enforce residence hall and university policies continually","Communicate regularly with Office of Residence Life and Housing staff, in addition to university officials","Maintain standards of personal and professional conduct, and serve as a role model for students and other residence hall staff"],
+    skills:["Leadership","Communication & Interpersonal","Community Engagement","Conflict Resolution"] },
+  { role:"Vice President", company:"Computer Science Association · SUNY Oswego", dates:"Feb 2026 — August 2026 · 7 mos",
+    desc:"Leading the SUNY Oswego CSA — programming workshops, tech talks, and community events for the CS department.",
+    achievements:["Grew chapter participation through weekly technical workshops","Coordinating with faculty and student leadership on programming"],
+    skills:["Leadership","Event Planning","Public Speaking"] },
+  { role:"Hackathon Organiser & Lead Coordinator", company:"LakerHacks", dates:"Feb 2026 — Apr 2026 · 3 mos",
+    desc:"Co-organised LakerHacks at SUNY Oswego, marketing, sponsorship outreach, and on day coordination.",
+    achievements:["Helped run the inaugural campus hackathon end to end","Managed a team across sponsorship, ops, and judging"],
+    skills:["Time Management","Leadership","Coordination"] },
+  { role:"Student Admissions Representative", company:"State University of New York at Oswego", dates:"Feb 2025 — Jan 2026 · 1 yr",
+    desc:"Represented SUNY Oswego to prospective students and families through campus tours, calls, and admissions events.",
+    achievements:["Led campus tours for hundreds of prospective students","Communicated with applicants by phone and email"],
+    skills:["Communication & Interpersonal","Public Speaking"] }
+];
+
+const BriefcaseIcon = ({ size=18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M3 12h18" />
+  </svg>
+);
+const CheckCircleIcon = ({ size=16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.5 2.5 4.5-5" />
+  </svg>
+);
+
+const ExperienceBlock = ({ exp }) => (
+  <article className="flex flex-col gap-5">
+    <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col gap-1 min-w-0">
+        <h3 className="font-semibold leading-tight tracking-tight" style={{ color:"var(--text)", fontSize:"clamp(1.1rem, 1.8vw, 1.55rem)" }}>{exp.role}</h3>
+        <p className="font-light leading-snug" style={{ color:"var(--text-mute)", fontSize:"clamp(0.9rem, 1.2vw, 1rem)" }}>{exp.company}</p>
+      </div>
+      <span className="flex-shrink-0 inline-flex items-center rounded-md px-3 py-1.5 mono text-[10px] sm:text-xs uppercase tracking-widest whitespace-nowrap"
+            style={{ background:"var(--bg-elev)", border:"1px solid var(--border)", color:"var(--text-mute)" }}>{exp.dates}</span>
+    </div>
+    {exp.desc && <p className="font-light leading-relaxed max-w-3xl" style={{ color:"var(--text)", opacity:0.85, fontSize:"clamp(0.9rem, 1.15vw, 1rem)" }}>{exp.desc}</p>}
+    {exp.achievements && exp.achievements.length > 0 && (
+      <div className="flex flex-col gap-3">
+        <h4 className="font-medium" style={{ color:"var(--text-mute)", fontSize:"clamp(0.8rem, 1vw, 0.9rem)" }}>Key Achievements</h4>
+        <ul className="flex flex-col gap-2">
+          {exp.achievements.map((a,idx) => (
+            <li key={idx} className="flex items-start gap-3">
+              <span className="mt-0.5 flex-shrink-0" style={{ color:"var(--text-mute)" }}><CheckCircleIcon size={16} /></span>
+              <span className="font-light leading-snug" style={{ color:"var(--text)", fontSize:"clamp(0.85rem, 1.1vw, 0.95rem)" }}>{a}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    {exp.skills && exp.skills.length > 0 && (
+      <div className="flex flex-col gap-3">
+        <h4 className="font-medium" style={{ color:"var(--text-mute)", fontSize:"clamp(0.8rem, 1vw, 0.9rem)" }}>Technologies & Skills</h4>
+        <div className="flex flex-wrap gap-2">
+          {exp.skills.map(s => (
+            <span key={s} className="inline-flex items-center rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium tracking-wide"
+                  style={{ background:"var(--bg-elev)", border:"1px solid var(--border)", color:"var(--text)" }}>{s}</span>
+          ))}
+        </div>
+      </div>
+    )}
+  </article>
+);
+
+const ExperienceSection = () => (
+  <section id="experience" className="relative px-4 sm:px-6 md:px-8 pt-6 md:pt-8 pb-20 sm:pb-24 md:pb-28 overflow-hidden">
+    <div className="w-full">
+      <FadeIn y={30} className="mb-10 md:mb-12">
+        <h2 className="hero-heading font-black uppercase leading-none tracking-tight" style={{ fontSize:"clamp(2.25rem, 7vw, 7rem)" }}>Experience</h2>
+      </FadeIn>
+      <div className="flex flex-col gap-10 sm:gap-12 md:gap-14">
+        {EXPERIENCES.map((e,i) => (
+          <FadeIn key={e.role+i} delay={i*0.06} y={20}><ExperienceBlock exp={e} /></FadeIn>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+/* ── PROFILE CARD ── */
+const SocialIcon = ({ href, label, children }) => (
+  <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={label}
+     className="flex items-center justify-center w-8 h-8 rounded-md transition-all duration-200 hover:scale-105"
+     style={{ background:"var(--bg)", border:"1px solid var(--border)", color:"var(--text-mute)" }}>
+    {children}
+  </a>
+);
+
+const TabButton = ({ active, onClick, icon, children }) => {
+  const Icon = icon === "user" ? (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
+    </svg>
+  ) : (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" />
+    </svg>
+  );
+  return (
+    <button onClick={onClick} className="flex items-center justify-center gap-2 py-3 px-3 text-sm font-medium transition-colors"
+            style={{ color: active?"var(--text)":"var(--text-dim)", borderBottom: active?"2px solid var(--text)":"2px solid transparent", marginBottom:"-1px" }}>
+      {Icon}{children}
+    </button>
+  );
+};
+
+const ProfileCard = () => {
+  const [tab, setTab] = sUseState("about");
+  return (
+    <div id="about" className="rounded-2xl p-4 flex flex-col gap-4" style={{ background:"var(--bg-elev)", border:"1px solid var(--border)" }}>
+      <div className="flex justify-center">
+        <div className="rounded-xl overflow-hidden" style={{ width:110, height:110, border:"1px solid var(--border)" }}>
+          <img src="assets/aditya-portrait.png" alt="Aditya Raj Singh" className="w-full h-full object-cover" />
+        </div>
+      </div>
+      <div className="flex flex-col items-center text-center gap-1">
+        <h3 className="font-bold leading-tight tracking-tight" style={{ color:"var(--text)", fontSize:"1.1rem" }}>Aditya Raj Singh</h3>
+        <p className="font-light leading-snug" style={{ color:"var(--text-mute)", fontSize:"0.8rem" }}>Software Engineer</p>
+        <div className="flex items-center gap-1 mt-0.5 mono uppercase tracking-widest" style={{ color:"var(--text-dim)", fontSize:"0.625rem" }}>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20 10c0 7-8 13-8 13s-8-6-8-13a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Oswego, NY</span>
+        </div>
+      </div>
+      <div className="flex flex-wrap justify-center gap-1.5">
+        {["TypeScript","React","AI/ML"].map(t => (
+          <span key={t} className="inline-flex items-center rounded-md font-medium"
+                style={{ background:"var(--bg)", border:"1px solid var(--border)", color:"var(--text-mute)", padding:"2px 8px", fontSize:"0.7rem" }}>{t}</span>
+        ))}
+      </div>
+      <div className="flex items-center justify-center gap-2">
+        <SocialIcon href="https://github.com/asingh20-tech" label="GitHub">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z" /></svg>
+        </SocialIcon>
+        <SocialIcon href="https://www.linkedin.com/in/adityarajsingh06" label="LinkedIn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.3 18H5.7V9.7h2.6V18zM7 8.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18 18h-2.6v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2V18h-2.6V9.7h2.5v1.1h.1c.4-.7 1.3-1.4 2.6-1.4 2.8 0 3.3 1.8 3.3 4.1V18z" /></svg>
+        </SocialIcon>
+        <SocialIcon href="assets/Aditya Resume.pdf" label="Resume">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><path d="M9 13h6" /><path d="M9 17h6" />
+          </svg>
+        </SocialIcon>
+      </div>
+      <div className="grid grid-cols-2 gap-0" style={{ borderTop:"1px solid var(--border)" }}>
+        <TabButton active={tab==="about"} onClick={() => setTab("about")} icon="user">About</TabButton>
+        <TabButton active={tab==="contact"} onClick={() => setTab("contact")} icon="mail">Contact</TabButton>
+      </div>
+      {tab === "about" ? (
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1">
+            <div className="mono uppercase tracking-widest" style={{ color:"var(--text-dim)", fontSize:"0.625rem" }}>About</div>
+             <p className="font-light leading-relaxed" style={{ color:"var(--text)", fontSize:"0.75rem" }}>
+              Prev. SWE Intern @Idencia | Hackathon Winner | Ex-Vice President @CSA | BS Computer Science @SUNY Oswego | Ex-Student @IIT Madras
+            </p>
+          </div>
+          <div className="flex flex-col gap-1">
+            <div className="mono uppercase tracking-widest" style={{ color:"var(--text-dim)", fontSize:"0.625rem" }}>Focus</div>
+            <p className="font-light leading-relaxed" style={{ color:"var(--text)", fontSize:"0.75rem", whiteSpace:"pre-line" }}>→ Hackathons{"\n"}→ Learning new skills everyday{"\n"}→ Making new products</p>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <div className="mono uppercase tracking-widest" style={{ color:"var(--text-dim)", fontSize:"0.625rem" }}>Fun Facts</div>
+            <ul className="flex flex-col gap-1">
+              {[{icon:"→",text:"State level hockey"},{icon:"→",text:"National level judo"},{icon:"→",text:"Music nerd"},{icon:"→",text:"Rubik's cube 1 min solve"}].map(f => (
+                <li key={f.text} className="flex items-center gap-2" style={{ color:"var(--text)", fontSize:"0.72rem" }}>
+                  <span className="flex-shrink-0" style={{ fontSize:"0.85rem" }}>{f.icon}</span>
+                  <span className="font-light">{f.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-2">
+          <div className="mono uppercase tracking-widest" style={{ color:"var(--text-dim)", fontSize:"0.625rem" }}>Get in touch</div>
+          <a href="mailto:uniqueadityaraj@gmail.com" className="flex items-center justify-between rounded-md p-2 transition-colors"
+             style={{ background:"var(--bg)", border:"1px solid var(--border)", color:"var(--text)", fontSize:"0.72rem" }}>
+            <span className="font-medium truncate">uniqueadityaraj@gmail.com</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+          </a>
+          <a href="https://github.com/asingh20-tech" target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-md p-2 transition-colors"
+             style={{ background:"var(--bg)", border:"1px solid var(--border)", color:"var(--text)", fontSize:"0.72rem" }}>
+            <span className="font-medium truncate">github.com/asingh20-tech</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+          </a>
+        </div>
+      )}
+    </div>
+  );
+};
+
+/* ── ARTICLES ── */
+const ARTICLES = [
+  { publisher:"SUNY Oswego News", date:"2025", title:"LakerHacks earns top finishes at Johns Hopkins, Cornell University hackathons",
+    blurb:"Over the course of 36 hours, students Samantha Brown, Landon Rusco, Joseph Vega and Aditya Singh built a rhythm-based boxing game that used machine learning and webcam motion tracking to register player movements.",
+    image:"assets/lakerhacks-team.png", placeholder:null,
+    href:"https://www.oswego.edu/news/story/lakerhacks-earns-top-finishes-johns-hopkins-cornell-university-hackathons" },
+  { publisher:"Johns Hopkins CS", date:"2025", title:"HopHacks 2025: Ambition + AI",
+    blurb:"Johns Hopkins Computer Science recaps HopHacks 2025 — featuring the BeatBoxing team and the projects that placed across the gaming and SpaceTimeDB tracks.",
+    image:"assets/hophacks-team-3.png", placeholder:null,
+    href:"https://www.cs.jhu.edu/news/hophacks-2025-ambition-ai/" },
+  { publisher:"LakerHacks", date:"2026", title:"LakerHacks 2026 — Official Website",
+    blurb:"The official LakerHacks 2026 site at SUNY Oswego",
+    image:"assets/lakerhacks-2026.png", placeholder:null,
+    href:"https://www.cs.oswego.edu/lakerhacks/" }
+];
+
+const ArticleCard = ({ article, active }) => (
+  <a href={article.href} target="_blank" rel="noreferrer"
+     onClick={e => { if (!active) e.preventDefault(); }}
+     className="group block relative overflow-hidden rounded-2xl sm:rounded-3xl transition-all duration-300"
+     style={{ background:"var(--bg-elev)", border:"1px solid var(--border)", boxShadow: active?"0 20px 60px -30px rgba(0,0,0,0.6)":"none" }}>
+    <div className="flex flex-col">
+      <div className="relative overflow-hidden" style={{ background:"#000" }}>
+        {article.image && (
+          <img src={article.image} alt={article.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+               style={{ aspectRatio:"16 / 9", display:"block" }} />
+        )}
+      </div>
+      <div className="flex flex-col gap-3 sm:gap-4 p-6 sm:p-8 md:p-10">
+        <div className="flex items-center gap-3 mono text-[10px] sm:text-xs uppercase tracking-widest" style={{ color:"var(--text-mute)" }}>
+          <span>{article.publisher}</span><span style={{ color:"var(--text-dim)" }}>·</span><span>{article.date}</span>
+        </div>
+        <h3 className="font-semibold leading-tight" style={{ color:"var(--text)", fontSize:"clamp(1.15rem, 2.2vw, 1.85rem)" }}>{article.title}</h3>
+        <p className="font-light leading-relaxed" style={{ color:"var(--text-mute)", fontSize:"clamp(0.9rem, 1.3vw, 1.05rem)", fontFamily:"system-ui" }}>{article.blurb}</p>
+        <div className="flex items-center gap-2 mono text-[10px] sm:text-xs uppercase tracking-widest transition-colors duration-300 group-hover:opacity-80 mt-2"
+             style={{ color: active?"var(--text)":"var(--text-mute)" }}>
+          <span>VISIT WEBSITE</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+               className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+            <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </a>
+);
+
+const ArticlesSection = () => {
+  const [active, setActive] = sUseState(0);
+  const n = ARTICLES.length;
+  const prev = () => setActive(a => (a-1+n)%n);
+  const next = () => setActive(a => (a+1)%n);
+
+  return (
+    <section id="articles" className="relative px-4 sm:px-6 md:px-8 py-20 sm:py-24 md:py-28"
+             style={{ background:"var(--bg)", borderTop:"1px solid var(--border)" }}>
+      <div className="w-full">
+        <FadeIn y={30} className="mb-8 md:mb-10">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="hero-heading font-black uppercase leading-none tracking-tight" style={{ fontSize:"clamp(2.25rem, 7vw, 7rem)" }}>ARTICLES &amp; MENTIONS</h2>
+            <span className="mono text-xs uppercase tracking-widest pb-2" style={{ color:"var(--text-mute)" }}>
+              {String(active+1).padStart(2,"0")} <span style={{ color:"var(--text-dim)" }}>/ {String(n).padStart(2,"0")}</span>
+            </span>
+          </div>
+        </FadeIn>
+
+        <FadeIn y={30}>
+          <div className="relative max-w-3xl mx-auto">
+            <div className="relative">
+              {ARTICLES.map((a, i) => {
+                const offset = ((i-active)%n+n)%n;
+                const isActive = offset === 0;
+                return (
+                  <div key={a.title} onClick={() => !isActive && setActive(i)}
+                       className={`${isActive ? "relative" : "absolute inset-0"} transition-all duration-500 ease-out`}
+                       style={{ opacity: isActive?1:0.3, transform:`translateX(${offset*22}px) translateY(${offset*14}px) scale(${1-offset*0.04})`,
+                                transformOrigin:"center top", zIndex: n-offset, filter: isActive?"none":"saturate(0.45)", cursor: isActive?"default":"pointer" }}>
+                    <ArticleCard article={a} active={isActive} />
+                  </div>
+                );
+              })}
+            </div>
+            <button onClick={prev} aria-label="Previous article"
+                    className="absolute top-1/2 -translate-y-1/2 -left-4 sm:-left-6 md:-left-8 h-12 w-12 sm:h-14 sm:w-14 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 z-30"
+                    style={{ border:"1px solid var(--border-strong)", background:"var(--bg-elev)", color:"var(--text)", boxShadow:"0 8px 24px -10px rgba(0,0,0,0.4)" }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+            </button>
+            <button onClick={next} aria-label="Next article"
+                    className="absolute top-1/2 -translate-y-1/2 -right-4 sm:-right-6 md:-right-8 h-12 w-12 sm:h-14 sm:w-14 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 z-30"
+                    style={{ border:"1px solid var(--border-strong)", background:"var(--bg-elev)", color:"var(--text)", boxShadow:"0 8px 24px -10px rgba(0,0,0,0.4)" }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+          </div>
+        </FadeIn>
+
+        <FadeIn y={20} className="mt-8 md:mt-10">
+          <div className="flex items-center gap-2 max-w-md mx-auto">
+            {ARTICLES.map((a, i) => (
+              <button key={a.title+"-dot"} onClick={() => setActive(i)} aria-label={`Go to article ${i+1}`}
+                      className="flex-1 h-1 rounded-full transition-all duration-500 cursor-pointer overflow-hidden" style={{ background:"var(--border)" }}>
+                <div className="h-full transition-all duration-500" style={{ width: i===active?"100%":"0%", background:"var(--text)" }} />
+              </button>
+            ))}
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+  );
+};
+
+Object.assign(window, { HeroSection, EducationSection, TechStackSection, ExperienceSection, ProfileCard, ArticlesSection });
+</script>
+
+<!-- ═══════════════════════════════════════════════════════
+     app.jsx — Root App
+═══════════════════════════════════════════════════════ -->
+<script type="text/babel" data-presets="env,react">
+/* global React, ReactDOM, ThemeProvider, TopNav, FloatingDock, HeroSection, EducationSection, TechStackSection, ExperienceSection, ProfileCard, ArticlesSection, NeuralBackground */
+
+const SIDEBAR_W = 260;
+
+const App = () => (
+  <ThemeProvider>
+    <TopNav />
+    <FloatingDock />
+
+    {/* Solid left sidebar gutter backdrop */}
+    <div className="hidden md:block" aria-hidden="true"
+         style={{ position:"fixed", top:0, left:0, width:SIDEBAR_W+8, height:"100vh", background:"var(--bg)", zIndex:0, pointerEvents:"none" }} />
+
+    {/* Flow-field particle background — right column */}
+    <div className="hidden md:block" aria-hidden="true"
+         style={{ position:"fixed", top:0, left:SIDEBAR_W+8, right:0, height:"100vh", zIndex:0, pointerEvents:"none" }}>
+      <NeuralBackground color="#7C5CE0" trailOpacity={0.12} particleCount={450} speed={0.8} />
+    </div>
+
+    {/* Fixed left sidebar */}
+    <aside className="hidden md:flex"
+           style={{ position:"fixed", top:88, left:0, width:SIDEBAR_W, maxHeight:"calc(100vh - 100px)", zIndex:30,
+                    overflowY:"auto", paddingLeft:8, paddingRight:4, pointerEvents:"none" }}>
+      <div className="hide-scrollbar w-full" style={{ pointerEvents:"auto" }}>
+        <ProfileCard compact />
+      </div>
+    </aside>
+
+    <main id="top" style={{ overflowX:"clip", background:"transparent", position:"relative", zIndex:1, pointerEvents:"none" }}>
+      {/* Mobile: profile card stacks above content */}
+      <div className="md:hidden px-4 pt-20" style={{ pointerEvents:"auto" }}>
+        <ProfileCard compact />
+      </div>
+
+      <div className="md:pl-[268px] offset-main" style={{ pointerEvents:"auto" }}>
+        <HeroSection />
+        <EducationSection />
+        <TechStackSection />
+        <ExperienceSection />
+        <ArticlesSection />
+        <footer className="flex flex-col sm:flex-row items-center justify-between gap-2 px-4 sm:px-6 md:px-8 py-8 mono uppercase tracking-widest"
+                style={{ color:"var(--text-mute)", fontSize:"0.65rem", borderTop:"1px solid var(--border)" }}>
+          <span>© 2026 Aditya Raj Singh — all rights reserved</span>
+          <span></span>
+        </footer>
+      </div>
+    </main>
+  </ThemeProvider>
+);
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+
+</body>
+</html>
