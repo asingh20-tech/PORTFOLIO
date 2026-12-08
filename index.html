@@ -872,7 +872,7 @@ const PROJECTS = [
     name: "OALDS",
     category: "Full-Stack · Class Project",
     blurb: "Orbital Asset & Launch Display System — track rocket launches in real time on an interactive 3D globe. \"A Class Project\" → launched Falcon 9 into orbit.",
-    live: " https://oalds-aditya.onrender.com/",
+    live: " https://oalds.adityarajsingh.org",
     tags: ["Django", "PostgreSQL", "Three.js"],
     images: ["GLOBE_VIEW", "LAUNCH_FEED", "DASHBOARD"],
     hue: 220,
@@ -1291,7 +1291,7 @@ const ProfileCard = () => {
     <div id="about" className="rounded-2xl p-4 flex flex-col gap-4" style={{ background:"var(--bg-elev)", border:"1px solid var(--border)" }}>
       <div className="flex justify-center">
         <div className="rounded-xl overflow-hidden" style={{ width:110, height:110, border:"1px solid var(--border)" }}>
-          <img src="assets/aditya-portrait.png" alt="Aditya Raj Singh" className="w-full h-full object-cover" />
+          <img src="assets/aditya-portrait.png" alt="Aditya Raj Singh" className="w-full h-full object-cover scale-125" />
         </div>
       </div>
       <div className="flex flex-col items-center text-center gap-1">
@@ -1342,7 +1342,7 @@ const ProfileCard = () => {
           <div className="flex flex-col gap-1.5">
             <div className="mono uppercase tracking-widest" style={{ color:"var(--text-dim)", fontSize:"0.625rem" }}>Fun Facts</div>
             <ul className="flex flex-col gap-1">
-              {[{icon:"→",text:"State level hockey"},{icon:"→",text:"National level judo"},{icon:"→",text:"Music nerd"},{icon:"→",text:"Rubik's cube 1 min solve"}].map(f => (
+              {[{icon:"→",text:"Field Hockey (State Player)"},{icon:"→",text:"Judo (National Player)"},{icon:"→",text:"Rubik's Cube (1 min record)"},{icon:"→",text:"& I love music"}].map(f => (
                 <li key={f.text} className="flex items-center gap-2" style={{ color:"var(--text)", fontSize:"0.72rem" }}>
                   <span className="flex-shrink-0" style={{ fontSize:"0.85rem" }}>{f.icon}</span>
                   <span className="font-light">{f.text}</span>
